@@ -95,3 +95,16 @@ mkdir -p "$target"
 cp -r dist/@alaydriem/quirks/. "$target/"
 echo "installed dist/@alaydriem/quirks -> $target"
 '''
+
+[tasks.ingame]
+description = "Packages quirks (the shipped build and the test-no-keep-alive build) and modmanager and runs them in game on an AMML test instance through amml's mod-neutral runner (mise run ingame-run, see docs/ingame.md in amml), twice: run A with the shipped build, run B with the test build and no input; the steps and checks are in scripts/ingame-steps.sh. Plays in the world amml-test-quirks. Passes when 'ingame quirks-a: pass' and 'ingame quirks-b: pass' are both printed"
+dir = "{{config_root}}"
+shell = "bash -c"
+usage = '''
+flag "--instance <name>" required=#true help="The test instance folder under %LOCALAPPDATA%/amml/instances"
+flag "--amml <dir>" help="The amml checkout; default: AMML_DIR, else ../amml"
+flag "--modmanager <dir>" help="The modmanager checkout; default: AMML_MODMANAGER_DIR, else ../modmanager"
+flag "--idle-seconds <s>" help="How long run B waits with no input for the idle-screen refusal; default 1080"
+flag "--skip-idle" help="Skips run B (the run then fails: the refusal is not proven)"
+'''
+run = "bash scripts/ingame.sh"
